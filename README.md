@@ -42,6 +42,12 @@ AthleteMarketplace.sln
 
 Responsavel por cadastro, login, JWT e permissoes.
 
+Endpoints iniciais:
+
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+
 ### ProductService
 
 Responsavel por produtos, categorias, anuncios, fotos, filtros e paginacao.
@@ -129,7 +135,20 @@ senha: guest
 ## Como executar uma API localmente
 
 ```powershell
-dotnet run --project src\Services\AuthService\AuthService.csproj
+dotnet run --project src\Services\AuthService\AuthService.csproj --urls http://localhost:5001
+```
+
+Swagger do AuthService:
+
+```text
+http://localhost:5001/swagger
+```
+
+## Como aplicar migrations
+
+```powershell
+dotnet tool restore
+dotnet tool run dotnet-ef database update --project src\Services\AuthService\AuthService.csproj --startup-project src\Services\AuthService\AuthService.csproj
 ```
 
 ## Como compilar a solucao

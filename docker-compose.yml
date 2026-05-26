@@ -29,6 +29,11 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=athlete_marketplace_auth;Username=athlete;Password=athlete123
+      Jwt__Issuer: AthleteMarketplace.AuthService
+      Jwt__Audience: AthleteMarketplace.Clients
+      Jwt__Key: development-only-super-secret-key-change-me
+      Jwt__ExpiresInMinutes: 120
     ports:
       - "5001:8080"
     depends_on:
